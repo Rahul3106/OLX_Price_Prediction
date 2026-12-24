@@ -93,6 +93,20 @@ const PredictionPanel = ({ isLoading, error, result, submittedValues }) => {
           Typical range
         </Typography>
         <PhonePriceRange lowerBound={result.lower_bound} upperBound={result.upper_bound} />
+        {Number.isFinite(result.estimated_launch_price) && result.estimated_launch_price > 0 && (
+          <Stack direction="row" justifyContent="center" spacing={0.75} sx={{ mt: 1.5 }}>
+            <Typography variant="caption" color="text.secondary">
+              Estimated launch price:
+            </Typography>
+            <Typography variant="caption" sx={{ fontWeight: 700 }}>
+              {new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                maximumFractionDigits: 0,
+              }).format(result.estimated_launch_price)}
+            </Typography>
+          </Stack>
+        )}
       </Stack>
       <PhonePredictionSpecifications values={submittedValues} />
     </Paper>

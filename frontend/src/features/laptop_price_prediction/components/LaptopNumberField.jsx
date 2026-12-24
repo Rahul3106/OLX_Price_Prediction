@@ -8,25 +8,26 @@ const LaptopNumberField = ({
   values,
   errors,
   handleChange,
-  step = 1,
   hint,
+  disabled = false,
+  placeholder,
 }) => {
   const { min, max, unit } = laptopLimits[field];
 
   return (
     <TextField
       fullWidth
-      type="number"
+      disabled={disabled}
+      type="text"
       label={label}
-      value={values[field]}
+      placeholder={placeholder}
+      value={disabled && placeholder ? '' : values[field]}
       onChange={handleChange(field)}
       error={Boolean(errors[field])}
       helperText={errors[field] || hint || `${min}–${max} ${unit}`}
       inputProps={{
-        min,
-        max,
-        step,
-        inputMode: step === 1 ? 'numeric' : 'decimal',
+        inputMode: 'numeric',
+        pattern: '[0-9]*',
       }}
       InputProps={{
         endAdornment: (

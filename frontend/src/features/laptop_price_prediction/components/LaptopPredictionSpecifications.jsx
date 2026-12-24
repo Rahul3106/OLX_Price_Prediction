@@ -1,7 +1,7 @@
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { laptopBrandOptions } from '../data/laptopOptions.js';
+import { isAppleSiliconCpu } from '../data/laptopOptions.js';
 import { tokens } from '../../../theme.js';
 
 const LaptopPredictionSpecifications = ({ values }) => {
@@ -9,21 +9,40 @@ const LaptopPredictionSpecifications = ({ values }) => {
     return null;
   }
 
-  const brand =
-    laptopBrandOptions.find((option) => option.value === values.brand)?.label ??
-    values.brand;
+  const storageLabel =
+    values.storageType === 'SSD+HDD'
+      ? `${values.ssdGb} GB ${values.ssdGen} + ${values.hddGb} GB HDD`
+      : values.storageType === 'SSD'
+        ? `${values.ssdGb} GB ${values.ssdGen}`
+        : `${values.hddGb} GB HDD`;
+
+  const cpuLabel = isAppleSiliconCpu(values.cpuFamily)
+    ? values.cpuFamily
+    : `${values.cpuFamily} (Gen ${values.cpuGeneration})`;
+
   const specifications = [
-    brand,
-    values.processor,
+    `${values.brand} ${values.model}`,
+    values.laptopType,
+    cpuLabel,
     `${values.ram} GB RAM`,
-    values.storageType === 'Unspecified'
-      ? `${values.rom} GB storage`
-      : `${values.rom} GB ${values.storageType}`,
-    `${values.screenSize}" screen`,
-    Number(values.warranty) > 0
-      ? `${values.warranty} days warranty`
+    storageLabel,
+    values.gpuRaw,
+    `${values.screenSize}" · ${values.os}`,
+    `${values.ageYears} yrs old`,
+    `${values.condition} condition`,
+    `${values.batteryHealth}% battery`,
+    Number(values.warrantyMonths) > 0
+      ? `${values.warrantyMonths} mo warranty`
       : 'No warranty',
+    values.hasCharger ? 'Charger included' : 'No charger',
+    values.hasBill ? 'With bill' : 'No bill',
   ];
+
+  if (values.priceNewInr !== '' && values.priceNewInr !== null && values.priceNewInr !== undefined) {
+    specifications.push(
+      `New price: ₹${Number(values.priceNewInr).toLocaleString('en-IN')}`
+    );
+  }
 
   return (
     <Stack spacing={1} sx={{ mt: 3, pt: 3, borderTop: `1px solid ${tokens.line}` }}>

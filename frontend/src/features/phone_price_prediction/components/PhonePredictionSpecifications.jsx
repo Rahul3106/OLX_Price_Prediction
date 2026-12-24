@@ -9,12 +9,21 @@ const PhonePredictionSpecifications = ({ values }) => {
   }
 
   const specifications = [
-    values.brand,
+    `${values.brand} ${values.model}`,
     `${values.ram} GB RAM`,
-    `${values.rom} GB storage`,
+    `${values.storage} GB storage`,
     values.network,
-    `${values.accessories} accessories`,
-    values.warranty === 'yes' ? 'Warranty included' : 'No warranty',
+    `${values.displayHz} Hz`,
+    `${values.cameraMp} MP`,
+    `${values.ageYears} yrs old`,
+    `${values.condition} condition`,
+    `${values.batteryHealth}% battery`,
+    values.screenCrack === 'Yes' ? 'Screen cracked' : 'No screen crack',
+    values.repairHistory === 'None' ? 'Never repaired' : values.repairHistory,
+    values.box === 'Yes' ? 'Box included' : 'No box',
+    values.charger === 'Yes' ? 'Charger included' : 'No charger',
+    values.invoice === 'Yes' ? 'Invoice included' : 'No invoice',
+    values.warranty === 'Yes' ? 'Under warranty' : 'No warranty',
   ];
 
   return (

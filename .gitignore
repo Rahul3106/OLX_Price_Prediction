@@ -10,6 +10,7 @@ __pycache__/
 .env
 .env.*
 !frontend/.env.production
+!backend/.env.example
 
 # Node dependencies
 node_modules/

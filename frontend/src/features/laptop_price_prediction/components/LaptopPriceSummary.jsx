@@ -1,4 +1,5 @@
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { tokens } from '../../../theme.js';
 
@@ -46,6 +47,16 @@ const LaptopPriceSummary = ({ result }) => (
       <Typography variant="body1" sx={{ mt: 0.5, fontWeight: 700 }}>
         {formatInr(result.lower_bound)} – {formatInr(result.upper_bound)}
       </Typography>
+      {Number.isFinite(result.estimated_new_price) && result.estimated_new_price > 0 && (
+        <Stack direction="row" justifyContent="center" spacing={0.75} sx={{ mt: 1 }}>
+          <Typography variant="caption" color="text.secondary">
+            Component-based new price:
+          </Typography>
+          <Typography variant="caption" sx={{ fontWeight: 700 }}>
+            {formatInr(result.estimated_new_price)}
+          </Typography>
+        </Stack>
+      )}
     </Box>
   </>
 );
